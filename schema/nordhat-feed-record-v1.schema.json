@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nordhat.org/feed/v1/nordhat-feed-record.schema.json",
+  "title": "NordHat Feed Record V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "protocolVersion",
+    "feedId",
+    "revision",
+    "name",
+    "active",
+    "externalIdentifiers",
+    "dryMatterPercentAsFed",
+    "properties",
+    "source",
+    "sourceId",
+    "issuer",
+    "createdAt",
+    "revisedAt"
+  ],
+  "properties": {
+    "protocol": { "const": "org.nordhat.feed" },
+    "protocolVersion": { "const": "1.0.0" },
+    "feedId": { "$ref": "#/$defs/uuidV4" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "active": { "type": "boolean" },
+    "category": { "type": "string", "minLength": 1 },
+    "feedType": { "$ref": "#/$defs/identifier" },
+    "externalIdentifiers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/identifier" }
+    },
+    "dryMatterPercentAsFed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+    },
+    "properties": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/feedProperty" }
+    },
+    "derivedFromFeedId": { "$ref": "#/$defs/uuidV4" },
+    "source": { "type": "string", "minLength": 1 },
+    "sourceId": { "type": "string", "minLength": 1 },
+    "issuer": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "revisedAt": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "uuidV4": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scheme", "value"],
+      "properties": {
+        "scheme": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "feedProperty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "propertyIdentifier",
+        "name",
+        "value",
+        "unit",
+        "basis",
+        "method",
+        "qualifier"
+      ],
+      "properties": {
+        "propertyIdentifier": { "$ref": "#/$defs/identifier" },
+        "name": { "type": "string", "minLength": 1 },
+        "value": { "type": "number", "minimum": 0 },
+        "unit": { "enum": ["%", "g/kg", "mg/kg", "IU/kg"] },
+        "basis": { "enum": ["dryMatter", "asFed"] },
+        "method": {
+          "enum": ["declared", "analyzed", "derived", "reference"]
+        },
+        "qualifier": { "enum": ["exact", "typical", "minimum", "maximum"] }
+      }
+    }
+  }
+}

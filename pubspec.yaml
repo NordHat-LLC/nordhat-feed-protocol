@@ -1,0 +1,15 @@
+name: nordhat_feed_protocol
+description: >-
+  Open protocol for interoperable animal-feed identity and nutritional
+  composition, based on ICAR ADE and extended for explicit concentration units
+  and nutritional basis.
+version: 0.1.0
+repository: https://github.com/NordHat-LLC/nordhat-feed-protocol
+issue_tracker: https://github.com/NordHat-LLC/nordhat-feed-protocol/issues
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+dev_dependencies:
+  test: ^1.25.0

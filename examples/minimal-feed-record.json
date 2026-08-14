@@ -1,0 +1,32 @@
+{
+  "protocol": "org.nordhat.feed",
+  "protocolVersion": "1.0.0",
+  "feedId": "8b1f3d24-9c5e-4a7b-b2d1-0e6f4a8c7d31",
+  "revision": 1,
+  "name": "Soybean meal 48",
+  "active": true,
+  "category": "concentrate",
+  "externalIdentifiers": [
+    { "scheme": "nordhat.example", "value": "SBM-48" }
+  ],
+  "dryMatterPercentAsFed": 88.5,
+  "properties": [
+    {
+      "propertyIdentifier": {
+        "scheme": "org.nordhat.feed.property",
+        "value": "crudeProtein"
+      },
+      "name": "Crude protein",
+      "value": 48,
+      "unit": "%",
+      "basis": "dryMatter",
+      "method": "analyzed",
+      "qualifier": "typical"
+    }
+  ],
+  "source": "nordhat.example",
+  "sourceId": "SBM-48",
+  "issuer": "NordHat",
+  "createdAt": "2026-08-14T00:00:00.000Z",
+  "revisedAt": "2026-08-14T00:00:00.000Z"
+}

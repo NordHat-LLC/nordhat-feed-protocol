@@ -1,0 +1,46 @@
+NordHat Feed Protocol
+Copyright 2026 NordHat
+
+This product includes software developed by NordHat.
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file for the
+full license text.
+
+--------------------------------------------------------------------------------
+Attribution: ICAR Animal Data Exchange (ADE)
+--------------------------------------------------------------------------------
+
+The NordHat Feed Protocol reuses concepts, field names and structures that are
+semantically compatible with the ICAR Animal Data Exchange (ADE) standard,
+published by the International Committee for Animal Recording:
+
+    https://github.com/adewg/ICAR
+
+This reuse is factual and technical only. NordHat is not certified, endorsed,
+accredited, approved or otherwise associated with ICAR, and this project makes
+no claim of ICAR membership, partnership, conformance certification or official
+status. "ICAR" is used solely to identify the external standard that this
+protocol interoperates with, under nominative fair use.
+
+The NordHat Feed Protocol is an independent work. Where ICAR ADE is semantically
+sufficient, the protocol follows it. Where ICAR ADE does not express the
+nutritional semantics required by this protocol — explicit concentration units,
+nutritional basis, analysis method, value qualifier, revision and provenance —
+the protocol defines its own additions under the org.nordhat.feed namespace.
+
+No ICAR source code is redistributed by this project.
+
+--------------------------------------------------------------------------------
+Attribution: GS1
+--------------------------------------------------------------------------------
+
+GS1 identifiers such as GTIN and GS1 Digital Link are referenced only as future
+external alias schemes carried in externalIdentifiers. No GS1 implementation is
+included in this release. NordHat is not certified by, endorsed by, or
+associated with GS1.
+
+--------------------------------------------------------------------------------
+
+This project is authored and maintained by NordHat. Nutritional data licensed by
+feed manufacturers or third-party laboratories is not included in this
+repository.

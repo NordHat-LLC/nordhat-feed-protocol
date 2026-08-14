@@ -1,0 +1,11 @@
+# Local analyzer configuration. Required so the package is analyzed on its own
+# terms, both standalone and when developed inside a monorepo whose root
+# analysis_options.yaml pulls in dependencies this package must not have.
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    todo: warning
